@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaurav Matai — Creative Producer & Storyteller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0E0E0E;
+      --offwhite: #F0ECE3;
+      --muted:   #888880;
+      --accent:  #C8FF00;
+      --rule:    #2A2A2A;
+      --card-bg: #161616;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--offwhite);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--offwhite);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 80px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(42px, 7vw, 96px);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      max-width: 900px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      margin-top: 48px;
+      display: flex;
+      gap: 48px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      padding: 80px 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── NUMBERS BAR ── */
+    #numbers {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      flex: 1;
+      min-width: 200px;
+      padding: 48px 40px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1;
+      color: var(--offwhite);
+    }
+
+    .stat-number span {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── WORK ── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .work-card {
+      background: var(--card-bg);
+      padding: 40px;
+      text-decoration: none;
+      color: var(--offwhite);
+      display: block;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .work-card:hover { background: #1c1c1c; }
+    .work-card:hover::before { transform: scaleX(1); }
+
+    .work-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .work-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .work-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .work-arrow {
+      margin-top: 28px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--offwhite);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-left {
+      padding-top: 4px;
+    }
+
+    .exp-company {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--offwhite);
+      text-transform: uppercase;
+    }
+
+    .exp-period {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .exp-detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .exp-highlight {
+      margin-top: 16px;
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .skill-group {
+      background: var(--card-bg);
+      padding: 32px;
+    }
+
+    .skill-group-name {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      line-height: 1.4;
+    }
+
+    /* ── AWARDS ── */
+    .awards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .award-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+    }
+
+    .award-item:last-child { border-bottom: none; }
+
+    .award-year {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 32px;
+      color: var(--offwhite);
+      opacity: 0.2;
+    }
+
+    .award-body-name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .award-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 48px;
+      min-height: 60vh;
+    }
+
+    .contact-headline {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(36px, 6vw, 80px);
+      line-height: 1.05;
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .contact-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-link.primary {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    .contact-link.primary:hover {
+      background: var(--offwhite);
+    }
+
+    .contact-link.secondary {
+      border: 1px solid var(--rule);
+      color: var(--muted);
+    }
+
+    .contact-link.secondary:hover {
+      border-color: var(--offwhite);
+      color: var(--offwhite);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero { padding: 0 24px 60px; }
+      section { padding: 60px 24px; }
+      #numbers { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--rule); }
+      .stat:last-child { border-bottom: none; }
+      .exp-item { grid-template-columns: 1fr; gap: 12px; }
+      .award-item { grid-template-columns: 80px 1fr; gap: 20px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Gaurav Matai</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">Creative Producer · Content Strategist · Sports & Entertainment Storyteller</p>
+  <h1 class="hero-headline">
+    I turn audience<br>attention into<br><em>brand momentum.</em>
+  </h1>
+  <div class="hero-meta">
+    <p class="hero-desc">
+      10+ years building audiences and brands across sports entertainment, broadcast, and digital media — from KKR to JioCinema to DD Sports.
+    </p>
+    <a class="hero-cta" href="https://www.behance.net/twistblurperceive" target="_blank" rel="noopener">
+      View Portfolio →
+    </a>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div id="numbers" class="reveal">
+  <div class="stat">
+    <div class="stat-number">3–5<span>×</span></div>
+    <div class="stat-label">Brand audience growth<br>per season, consistently</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">2.1<span>→</span>4<span>M</span></div>
+    <div class="stat-label">KKR Instagram followers<br>grown in a single window</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">12K<span>%</span></div>
+    <div class="stat-label">Instagram impression growth<br>at The Manchester Anthology</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">104</div>
+    <div class="stat-label">Broadcast episodes produced<br>for DD Sports / WAVES OTT</div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label">Selected Work</p>
+  <div class="work-grid">
+
+    <a class="work-card reveal" href="https://www.behance.net/gallery/229296275/JioCinema-Fanzone-A-Live-Fan-Show-for-TATA-IPL-2023" target="_blank" rel="noopener">
+      <p class="work-tag">Broadcast · Live Production</p>
+      <h3 class="work-title">JioCinema Fanzone — TATA IPL 2023</h3>
+      <p class="work-desc">India's first-ever official live fan show, co-created and produced daily during IPL 2023 — cementing JioCinema as the country's preferred live-sports destination.</p>
+      <span class="work-arrow">View on Behance →</span>
+    </a>
+
+    <a class="work-card reveal" href="https://www.behance.net/gallery/229295869/Virat-x-TIDL-India-Ad-Campaign" target="_blank" rel="noopener">
+      <p class="work-tag">Advertising · Campaign</p>
+      <h3 class="work-title">Virat × TIDL India — Ad Campaign</h3>
+      <p class="work-desc">Full creative campaign for the Virat Kohli–backed wellness brand, blending athlete narrative with product positioning across digital and broadcast.</p>
+      <span class="work-arrow">View on Behance →</span>
+    </a>
+
+    <a class="work-card reveal" href="https://www.behance.net/gallery/170056199/Kolkata-Knight-Riders-10-Year-Anniversary-of-2012-IPL" target="_blank" rel="noopener">
+      <p class="work-tag">Brand · Sports · Social</p>
+      <h3 class="work-title">KKR — 10-Year Anniversary Campaign</h3>
+      <p class="work-desc">Curated a decade of KKR history into a campaign that drove 269.86% brand value growth and doubled Instagram following from 2.1M to 4M.</p>
+      <span class="work-arrow">View on Behance →</span>
+    </a>
+
+    <a class="work-card reveal" href="https://www.behance.net/gallery/202852133/JioCinema-Worlds-first-ever-official-fan-show" target="_blank" rel="noopener">
+      <p class="work-tag">OTT · Broadcast · Format</p>
+      <h3 class="work-title">The Great Indian Cricket Show — DD Sports</h3>
+      <p class="work-desc">Bi-weekly talk show broadcasting nationally on DD Sports and WAVES OTT. 104 episodes, millions of viewers, and a distinctive voice in the crowded sports media landscape.</p>
+      <span class="work-arrow">View on Behance →</span>
+    </a>
+
+    <div class="work-card reveal" style="cursor:default;">
+      <p class="work-tag">Advertising · Copywriting</p>
+      <h3 class="work-title">The Stereotypeface Project</h3>
+      <p class="work-desc">26-ad long-form copywriting series. Kyoorius Creative Awards 2019 In-Book Winner. A campaign that reframed how brands talk about identity in India.</p>
+      <span class="work-arrow" style="color:var(--muted);">Award-winning work · 2019</span>
+    </div>
+
+    <a class="work-card reveal" href="https://www.behance.net/twistblurperceive" target="_blank" rel="noopener">
+      <p class="work-tag">Full Portfolio</p>
+      <h3 class="work-title">See Everything on Behance</h3>
+      <p class="work-desc">5,000+ project views, campaigns across FMCG, fashion, sports, and social impact — from JWT to Mullen Lowe Lintas to Meraki.</p>
+      <span class="work-arrow">behance.net/twistblurperceive →</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Career</p>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <p class="exp-company">Meraki Sport</p>
+        <p class="exp-period">Jan 2025 – Present</p>
+      </div>
+      <div>
+        <p class="exp-role">Creative Producer</p>
+        <p class="exp-detail">End-to-end production of The Great Indian Cricket Show on DD Sports and WAVES OTT — 104 episodes, run-order management, guest coordination, deep historical research, and broadcast delivery.</p>
+        <span class="exp-highlight">DD Sports · WAVES OTT · National Broadcast</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <p class="exp-company">Manchester Anthology</p>
+        <p class="exp-period">Jun – Dec 2024</p>
+      </div>
+      <div>
+        <p class="exp-role">Marketing Lead</p>
+        <p class="exp-detail">Grew brand reach by 3,515% and Instagram impressions by 12,146% in under five months through elevated production and data-informed content strategy.</p>
+        <span class="exp-highlight">3,515% reach growth · Manchester, UK</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <p class="exp-company">Meraki Sport</p>
+        <p class="exp-period">May 2020 – Aug 2023</p>
+      </div>
+      <div>
+        <p class="exp-role">Creative Head</p>
+        <p class="exp-detail">Led KKR's full creative mandate — doubling Instagram followers from 2.1M to 4M and driving 269.86% brand value growth. Co-created India's first live IPL fan show for JioCinema.</p>
+        <span class="exp-highlight">KKR · JioCinema · 3–5× audience growth per season</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <p class="exp-company">Mullen Lowe Lintas</p>
+        <p class="exp-period">May 2019 – Apr 2020</p>
+      </div>
+      <div>
+        <p class="exp-role">Copy Head</p>
+        <p class="exp-detail">Led a team of copywriters delivering 360° TV and social campaigns, generating a 7.4% sales lift for an e-commerce client and 8.5% engagement uplift for a major FMCG brand.</p>
+        <span class="exp-highlight">FMCG · E-Commerce · Team Leadership</span>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <p class="exp-company">JWT (VML)</p>
+        <p class="exp-period">Aug 2016 – May 2019</p>
+      </div>
+      <div>
+        <p class="exp-role">Senior Copywriter</p>
+        <p class="exp-detail">Campaigns that grew fashion brand sales by over 100%. Built a mobile gaming app that surpassed 1M downloads. 75% pitch win rate at C-suite level.</p>
+        <span class="exp-highlight">100%+ sales growth · 1M+ app downloads · 75% pitch win rate</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <p class="section-label">Recognition</p>
+  <div class="awards-list">
+    <div class="award-item reveal">
+      <div class="award-year">2019</div>
+      <div>
+        <p class="award-body-name">Kyoorius Creative Awards</p>
+        <p class="award-title">In-Book Winner — The Stereotypeface Project (long-form copywriting, 26 ads)</p>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-year">2018</div>
+      <div>
+        <p class="award-body-name">Effies</p>
+        <p class="award-title">Best Effectiveness of an Advertising Campaign — The 4 Hour Holiday / Chaar Ghante Ki Chutti</p>
+      </div>
+    </div>
+    <div class="award-item reveal">
+      <div class="award-year">2018</div>
+      <div>
+        <p class="award-body-name">Kyoorius Blue Elephant</p>
+        <p class="award-title">Best PSA — The Stand Up Project</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-headline reveal">
+    Let's make something<br><em>worth watching.</em>
+  </h2>
+  <div class="contact-links reveal">
+    <a class="contact-link primary" href="mailto:mataigaurav@gmail.com">mataigaurav@gmail.com</a>
+    <a class="contact-link secondary" href="https://www.linkedin.com/in/gauravmatai" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="contact-link secondary" href="https://www.behance.net/twistblurperceive" target="_blank" rel="noopener">Behance</a>
+    <a class="contact-link secondary" href="https://www.instagram.com/visualsoliloquies" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Gaurav Matai · Mumbai</span>
+  <div class="footer-links">
+    <a href="https://www.behance.net/twistblurperceive" target="_blank" rel="noopener">Portfolio</a>
+    <a href="mailto:mataigaurav@gmail.com">Email</a>
+    <a href="tel:+917795489527">+91 7795-489-527</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger work cards
+  document.querySelectorAll('.work-card.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 60}ms`;
+  });
+</script>
+</body>
+</html>
